@@ -1,0 +1,352 @@
+/* ============================================================
+ SGPC-FCVT - Perfil de Usuario (Edición Profesional 2025)
+ CSS Institucional + Previsualización Grande + Modal Circular
+============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+/* 🎨 Variables */
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.15);
+  --text: #1e293b;
+  --danger: #dc2626;
+  --success: #10b981;
+  --bg-gradient: linear-gradient(135deg, #ffffff, #f8fafc);
+  --border: rgba(226, 232, 240, 0.8);
+  --shadow-soft: 0 8px 25px rgba(30, 58, 138, 0.08);
+  --shadow-strong: 0 14px 35px rgba(30, 58, 138, 0.12);
+}
+
+/* ============================================================
+   CONTENEDOR GENERAL
+============================================================= */
+.perfil-container {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-gradient);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  position: relative;
+  padding: 70px 30px;
+}
+
+/* Fondo animado */
+.perfil-container::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(
+    circle at top right,
+    rgba(59, 130, 246, 0.08),
+    rgba(255, 255, 255, 1) 70%
+  );
+  animation: softGlow 16s infinite alternate ease-in-out;
+  z-index: 0;
+  filter: blur(140px);
+}
+
+@keyframes softGlow {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL
+============================================================= */
+.perfil-layout {
+  display: flex;
+  gap: 2.8rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  backdrop-filter: blur(12px);
+  padding: 2.7rem;
+  z-index: 2;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   COLUMNA IZQUIERDA – FOTO
+============================================================= */
+.perfil-sidebar {
+  flex: 0 0 260px;
+  text-align: center;
+  border-right: 2px solid var(--border);
+  padding-right: 2rem;
+}
+
+.perfil-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary-soft);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.18),
+    0 4px 12px rgba(37, 99, 235, 0.1);
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfil-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 13px 38px rgba(37, 99, 235, 0.25);
+}
+
+.perfil-avatar-placeholder {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+/* ============================================================
+   BOTÓN CAMBIAR FOTO
+============================================================= */
+.btn-cambiar-foto {
+  padding: 0.8rem 1.2rem;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.btn-cambiar-foto:hover {
+  background: rgba(37, 99, 235, 0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============================================================
+   NOMBRE Y ROL
+============================================================= */
+.perfil-nombre {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-top: 1rem;
+}
+
+.perfil-rol {
+  font-size: 1rem;
+  color: #475569;
+}
+
+/* ============================================================
+   COLUMNA DERECHA – INFORMACIÓN
+============================================================= */
+.perfil-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.perfil-seccion {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+}
+
+.perfil-seccion:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Títulos */
+.seccion-titulo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  border-left: 5px solid var(--primary-light);
+  padding-left: 12px;
+}
+
+.perfil-info p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+/* ============================================================
+   BOTONES INFERIORES
+============================================================= */
+.perfil-actions {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.btn-ver-publicaciones,
+.btn-logout {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  color: #000;
+}
+
+.btn-ver-publicaciones:hover,
+.btn-logout:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-3px);
+  border-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================
+   MODAL CIRCULAR (PREVIEW + ACCIONES)
+============================================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.modal-image-circle {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: zoomInCircle 0.28s ease-out forwards;
+  border: 4px solid rgba(255, 255, 255, 0.65);
+}
+
+@keyframes zoomInCircle {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-confirmar {
+  background: var(--success);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn-cancelar {
+  background: var(--danger);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn-confirmar:hover,
+.btn-cancelar:hover {
+  opacity: 0.9;
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================= */
+@media (max-width: 900px) {
+  .perfil-layout {
+    flex-direction: column;
+    padding: 1.7rem;
+  }
+
+  .perfil-sidebar {
+    border-right: none;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1.7rem;
+  }
+
+  .perfil-avatar,
+  .perfil-avatar-placeholder {
+    width: 120px;
+    height: 120px;
+  }
+
+  .modal-image-circle {
+    width: 260px;
+    height: 260px;
+  }
+}

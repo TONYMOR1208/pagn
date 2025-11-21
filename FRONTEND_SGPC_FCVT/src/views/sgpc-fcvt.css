@@ -1,0 +1,307 @@
+/* ============================================================
+   🌐 SGPC-FCVT - Estilos Unificados (Versión Blanco Minimalista)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* 🎨 Variables globales */
+:root {
+  --bg-base: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #d1d5db;
+  --gray: #6b7280;
+  --gray-dark: #374151;
+  --font: "Inter", sans-serif;
+}
+
+/* =============================
+   🌈 CONTENEDOR PRINCIPAL
+   ============================= */
+.registro-container {
+  position: relative;
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  font-family: var(--font);
+  color: var(--text-color);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* 💡 Fondo translúcido blanco con leve brillo */
+.registro-container::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 1));
+  filter: blur(100px);
+  animation: softGlow 20s infinite alternate ease-in-out;
+  z-index: 0;
+}
+@keyframes softGlow {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* =============================
+   🧾 TARJETA PRINCIPAL
+   ============================= */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  padding: 2.5rem;
+  max-width: 900px;
+  margin: 3rem auto;
+  animation: fadeInCard 1s ease-out forwards;
+  transform: translateY(20px);
+  opacity: 0;
+}
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Título */
+.title {
+  text-align: center;
+  color: var(--gray-dark);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+  animation: fadeDown 0.8s ease forwards;
+}
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================
+   📋 FORMULARIOS Y CAMPOS
+   ============================= */
+.input-group {
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--gray-dark);
+}
+
+.input-group input,
+.input-group select {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #9ca3af;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
+}
+
+/* =============================
+   🔘 BOTONES (Grises neutros)
+   ============================= */
+button {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+/* Principal */
+.btn-submit,
+.btn-nuevo-proyecto,
+.btn-cerrar-modal,
+.btn-guardar-proyecto {
+  background-color: #f3f4f6;
+  color: var(--gray-dark);
+  padding: 0.7rem 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-submit {
+  width: 100%;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+.btn-submit:hover,
+.btn-nuevo-proyecto:hover,
+.btn-cerrar-modal:hover,
+.btn-guardar-proyecto:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Agregar autor */
+.btn-agregar-autor {
+  background-color: #f9fafb;
+  color: var(--gray-dark);
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border-color);
+}
+.btn-agregar-autor:hover {
+  background-color: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+/* Cancelar */
+.cancel {
+  background-color: #e5e7eb;
+  color: var(--gray-dark);
+}
+.cancel:hover {
+  background-color: #d1d5db;
+}
+
+/* Desactivado */
+.btn-submit:disabled {
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =============================
+   🧑‍💼 AUTORES
+   ============================= */
+.autor-chip {
+  background-color: #f3f4f6;
+  border-radius: 10px;
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.autor-chip button {
+  background: none;
+  color: #dc2626;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* =============================
+   💬 MENSAJES
+   ============================= */
+.success,
+.error {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+.success {
+  color: #16a34a;
+}
+.error {
+  color: #dc2626;
+}
+
+/* =============================
+   🪟 MODALES
+   ============================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 24, 39, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  animation: fadeInCard 0.8s ease-out forwards;
+}
+
+/* Campos del modal */
+.input-busqueda {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+  background: #ffffff;
+}
+
+/* Lista de autores */
+.lista-autores {
+  max-height: 250px;
+  overflow-y: auto;
+  border-top: 1px solid #e5e7eb;
+}
+.autor-item {
+  padding: 0.6rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.2s;
+}
+.autor-item:hover {
+  background-color: #f9fafb;
+}
+
+/* =============================
+   ✨ TRANSICIONES VUE
+   ============================= */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}

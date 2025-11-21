@@ -1,0 +1,200 @@
+/* ============================================================
+   SGPC-FCVT - Auth Views Unificados (Login + Registro)
+   Estilo Profesional 2025 - Institucional ULEAM
+   Fondo neutro + diseño minimalista + profundidad suave
+=============================================================== */
+
+/* -----------------------------
+   CONTENEDOR PRINCIPAL
+------------------------------ */
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff, #f5f6f7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-wrapper {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* -----------------------------
+   LOGO
+------------------------------ */
+.logo-container {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo-uleam {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.08));
+}
+
+/* -----------------------------
+   TARJETA (Login + Registro)
+------------------------------ */
+.auth-card {
+  width: 95%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 35px 32px;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------
+   TITULOS
+------------------------------ */
+.auth-title {
+  font-size: 1.55rem;
+  color: #1f2937;
+  text-align: center;
+  font-weight: 700;
+}
+
+.auth-subtitle {
+  margin-top: 4px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------
+   INPUTS
+------------------------------ */
+.input-group {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* Campo */
+.input-field {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.input-field:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* Error */
+.invalid .input-field {
+  border-color: #dc2626 !important;
+}
+
+.error-msg {
+  margin-top: 5px;
+  font-size: 0.85rem;
+  color: #dc2626;
+}
+
+/* -----------------------------
+   PASSWORD
+------------------------------ */
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.icon-eye {
+  width: 22px;
+  height: 22px;
+  fill: #6b7280;
+  transition: 0.2s;
+}
+
+.icon-eye:hover {
+  fill: #111827;
+}
+
+/* -----------------------------
+   BOTONES (Login y Registro)
+------------------------------ */
+.btn-primary {
+  width: 100%;
+  margin-top: 25px;
+  padding: 12px 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.22);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e40af, #1e3a8a);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* -----------------------------
+   LINKS ENTRE VISTAS
+------------------------------ */
+.auth-redirect {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.auth-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-link:hover {
+  color: #1e3a8a;
+}

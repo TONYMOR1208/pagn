@@ -1,0 +1,123 @@
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
+.inicio-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8efff, #ffffff); /* fondo más suave */
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+/* ================================
+   TARJETA CENTRAL
+================================ */
+.inicio-card {
+  background: linear-gradient(180deg, #ffffff, #f8faff);
+  border-radius: 2rem;
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.2); /* sombra azul */
+  padding: 3rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inicio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(30, 58, 138, 0.25);
+}
+
+/* ================================
+   TITULO PRINCIPAL
+================================ */
+.inicio-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 1.2rem;
+}
+
+/* ================================
+   TEXTO SECUNDARIO
+================================ */
+.inicio-text {
+  font-size: 1.15rem;
+  color: #334155;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* ================================
+   CONTENEDOR DE BOTONES
+================================ */
+.inicio-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ================================
+   BOTONES
+================================ */
+.btn {
+  font-weight: 600;
+  padding: 0.9rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Botón principal (Iniciar sesión) */
+.btn-login {
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-login:hover {
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Botón secundario (Registrarse) */
+.btn-register {
+  background-color: transparent;
+  border: 2px solid #1e3a8a;
+  color: #1e3a8a;
+}
+
+.btn-register:hover {
+  background: rgba(30, 58, 138, 0.1);
+  border-color: #3b82f6;
+  color: #1e40af;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   ANIMACIONES
+================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 500px) {
+  .inicio-card {
+    padding: 2rem 1.5rem;
+  }
+  .inicio-title {
+    font-size: 2rem;
+  }
+}
